@@ -260,16 +260,42 @@ on("previewRoar","click",async()=>{const c=await unlockAudio();if(!c)return;cons
 const parseTime=s=>{const v=String(s).trim().split(":").map(Number);return v.length===2&&v.every(Number.isFinite)?v[0]*60+v[1]:null},fmt=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
 const stages=()=> isShotBased()?[{at:0,grams:$("shotYield").value||"—",name:"Extract espresso"},{at:parseTime($("targetTime").value)||27,grams:$("shotYield").value||"—",name:"Target shot time"}]:((validPours($("pours").value)?$("pours").value:defaultPourSchedule($("method").value,$("water").value,$("bloom").value))).split("\n").map(line=>{const [time,grams,label]=line.split("|");return{at:parseTime(time),grams:String(grams||""),name:String(label||"Pour")}}).filter(x=>x.at!=null).sort((a,b)=>a.at-b.at);
 let elapsed=0,startedAt=0,interval=null,running=false,lastAudioSecond=-1,burstTimeout=null;
-function persistTimer(){save("timer",{running,elapsed,startedAt,recipe:$("pours").value})}
+function timerRecipeKey(){return [norm($("bean").value),$("method").value,activeBrewId||""].join("|")}function persistTimer(){save("timer",{running,elapsed,startedAt,recipeKey:timerRecipeKey()})}
 function updateMini(){const el=$("miniTimer");el.hidden=!running||currentPage==="timer";$("miniLabel").textContent="☕ "+fmt(elapsed)+" · "+($("stage").textContent||"Brewing")}
 on("miniGo","click",()=>show("timer"));
-function renderTimer(){const steps=stages(),current=[...steps].reverse().find(x=>x.at<=elapsed)||steps[0],upcoming=steps.find(x=>x.at>elapsed),end=Math.max(1,steps.at(-1)?.at||210),remaining=upcoming?upcoming.at-elapsed:null;const warn=remaining!=null&&remaining<=Number(alerts.warnDuration)&&remaining>0;$("clock").textContent=fmt(elapsed);$("stage").textContent=current?.name||"READY";$("target").textContent=isShotBased()?($("shotYield").value?$("shotYield").value+"g shot yield":"Set shot yield"):(current?.grams&&Number(current.grams)>0?current.grams+"g":"Set pour target");$("instruction").textContent=current?.name||"Ready";$("next").textContent=upcoming?"Next at "+fmt(upcoming.at):"Finished";$("ring").style.setProperty("--pct",Math.min(100,100*elapsed/end)+"%");$("ring").classList.toggle("warning",Boolean(warn&&alerts.visualPulse));$("countdown").textContent=warn?remaining+" · NEXT STAGE":"";updateMini()}
-function tickTimer(){if(!running)return;const nextElapsed=Math.floor((Date.now()-startedAt)/1000),steps=stages();if(nextElapsed!==elapsed){const previous=elapsed;elapsed=nextElapsed;const transition=steps.filter(step=>step.at>previous&&step.at<=elapsed&&step.at>0);if(transition.length){soundStage();$("ring").classList.add("bang");clearTimeout(burstTimeout);burstTimeout=setTimeout(()=>$("ring").classList.remove("bang"),1200)}else{const nearest=steps.find(step=>step.at>elapsed);if(nearest&&nearest.at-elapsed<=Number(alerts.warnDuration)&&nearest.at-elapsed>0&&lastAudioSecond!==elapsed){lastAudioSecond=elapsed;soundTick()}}persistTimer()}renderTimer()}
-function resetTimer(){if(interval)clearInterval(interval);interval=null;running=false;elapsed=0;startedAt=0;lastAudioSecond=-1;$("start").textContent="▶ Start";persistTimer();renderTimer()}
+function renderTimer(){
+ const steps=stages(),pours=steps.filter(step=>!isCompletionStage(step)),finish=steps.find(isCompletionStage),end=Math.max(1,finish?.at??steps.at(-1)?.at??210);
+ const current=[...pours].reverse().find(x=>x.at<=elapsed)||pours[0],upcoming=pours.find(x=>x.at>elapsed);
+ const remaining=upcoming?upcoming.at-elapsed:null,warn=remaining!=null&&remaining>0&&remaining<=Number(alerts.warnDuration);
+ const reached=!!finish&&elapsed>=finish.at;
+ $("clock").textContent=fmt(elapsed);
+ $("stage").textContent=reached?"TARGET TIME REACHED":current?.name||"READY";
+ $("target").textContent=isShotBased()?($("shotYield").value?$("shotYield").value+"g shot yield":"Set shot yield"):(current?.grams&&Number(current.grams)>0?current.grams+"g":"Set pour target");
+ $("instruction").textContent=reached?"Continue brewing until done — tap Finish Brew":current?.name||"Ready";
+ $("next").textContent=upcoming?"Next pour at "+fmt(upcoming.at):finish&&!reached?"Estimated finish at "+fmt(finish.at):"Tap Finish Brew when done";
+ $("ring").style.setProperty("--pct",Math.min(100,100*elapsed/end)+"%");
+ $("ring").classList.toggle("warning",Boolean(warn&&alerts.visualPulse));
+ $("countdown").textContent=warn?remaining+" · NEXT POUR":"";
+ updateMini();
+}
+function tickTimer(){if(!running)return;const nextElapsed=Math.floor((Date.now()-startedAt)/1000),steps=stages();if(nextElapsed!==elapsed){const previous=elapsed;elapsed=nextElapsed;const transition=steps.filter(step=>step.at>previous&&step.at<=elapsed&&step.at>0&&!isCompletionStage(step));if(transition.length){soundStage();$("ring").classList.add("bang");clearTimeout(burstTimeout);burstTimeout=setTimeout(()=>$("ring").classList.remove("bang"),1200)}else{const nearest=steps.find(step=>step.at>elapsed&&!isCompletionStage(step));if(nearest&&nearest.at-elapsed<=Number(alerts.warnDuration)&&nearest.at-elapsed>0&&lastAudioSecond!==elapsed){lastAudioSecond=elapsed;soundTick()}}persistTimer()}renderTimer()}
+function resetTimer(){if(interval)clearInterval(interval);clearTimeout(burstTimeout);interval=null;running=false;elapsed=0;startedAt=0;lastAudioSecond=-1;$("ring").classList.remove("bang");$("start").textContent="▶ Start";persistTimer();renderTimer()}
 on("start","click",async()=>{await unlockAudio();if(running){tickTimer();running=false;clearInterval(interval);interval=null;$("start").textContent="▶ Resume"}else{startedAt=Date.now()-1000*elapsed;running=true;interval=setInterval(tickTimer,250);$("start").textContent="Ⅱ Pause"}persistTimer();renderTimer()});
-on("finishBrew","click",()=>{if(running){elapsed=Math.floor((Date.now()-startedAt)/1000);running=false;clearInterval(interval);interval=null}$("actualTime").value=fmt(elapsed);$("start").textContent="▶ Resume";persistTimer();renderTimer();show("brew");toast("Actual time captured — rate and save this brew")});on("ring","click",()=>$("start").click());on("ring","keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("start").click()}});on("resetTimer","click",resetTimer);on("toTimer","click",()=>show("timer"));
+on("finishBrew","click",()=>{if(running){elapsed=Math.floor((Date.now()-startedAt)/1000);running=false;clearInterval(interval);interval=null}$("actualTime").value=fmt(elapsed);$("start").textContent="▶ Resume";persistTimer();renderTimer();show("brew");toast("Actual time captured — rate and save this brew")});on("ring","click",()=>$("start").click());on("ring","keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("start").click()}});on("resetTimer","click",resetTimer);on("toTimer","click",()=>{prepTimerRecipe();show("timer");renderTimer()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)tickTimer()});
-function recoverTimer(){const saved=read(keys.timer,null);if(!saved)return;if(saved.recipe)$("pours").value=saved.recipe;elapsed=Number(saved.elapsed)||0;startedAt=Number(saved.startedAt)||0;running=Boolean(saved.running&&startedAt);if(running){elapsed=Math.floor((Date.now()-startedAt)/1000);interval=setInterval(tickTimer,250);$("start").textContent="Ⅱ Pause"}else if(elapsed)$("start").textContent="▶ Resume";renderTimer()}
+function recoverTimer(){
+ const saved=read(keys.timer,null);
+ if(!saved||saved.recipeKey!==timerRecipeKey()){resetTimer();return;}
+ elapsed=Math.max(0,Number(saved.elapsed)||0);
+ startedAt=Number(saved.startedAt)||0;
+ running=Boolean(saved.running&&startedAt);
+ if(running){
+   elapsed=Math.max(0,Math.floor((Date.now()-startedAt)/1000));
+   interval=setInterval(tickTimer,250);
+   $("start").textContent="Ⅱ Pause";
+ }else if(elapsed)$("start").textContent="▶ Resume";
+ renderTimer();
+}
 on("askAI","click",async()=>{const bean=$("bean").value,method=$("method").value,prior=last(),prompt="Help me dial in sweetness and distinctive tasting notes. Bean: "+bean+"; Method: "+method+"; Coffee: "+$("dose").value+"g; Water: "+$("water").value+"g; Temperature: "+$("temp").value+"F; Grind: "+$("grind").value+"; Previous brew notes: "+(prior?.notes||"none")+". Recommend just one variable to change next.";try{await navigator.clipboard.writeText(prompt);toast("Recipe question copied. Opening ChatGPT...")}catch{prompt("Copy this into ChatGPT:",prompt)}window.open("https://chatgpt.com/","_blank","noopener")});
 on("checkUpdate","click",async()=>{toast("Checking for the latest app…");try{if("serviceWorker" in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg){await reg.update();if(reg.waiting){reg.waiting.postMessage({type:"SKIP_WAITING"})}}}const fresh=await fetch("./index.html?update="+Date.now(),{cache:"no-store"});if(!fresh.ok)throw Error("HTTP "+fresh.status);const text=await fresh.text();const v=text.match(/id="buildVersion">([^<]+)/)?.[1]||"unknown";toast("Latest available: "+v+". Reloading…");setTimeout(()=>window.location.replace("./?update="+Date.now()),450)}catch(ex){record(ex,"app-update");toast("Update failed. Open site in Chrome to refresh.")}});applyTheme();restoreHistoryFilters();render();renderAlerts();ratio();backupNotice();const activeRecord=brews.find(x=>x.id===activeBrewId);if(activeRecord)openBrewRecord(activeRecord,true);else updateActiveStatus();recoverTimer();renderTimer();show("home");
 })();
