@@ -95,7 +95,7 @@ function on(id,event,fn){$(id).addEventListener(event,e=>{try{const p=fn(e);if(p
 const uid=()=>globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random();let currentPage="home",previous=null,activeBrewId=read("cl_active_brew_id",null),loadingBrew=false;
 function show(p){currentPage=p;document.body.classList.toggle("timer-view",p==="timer");document.body.classList.toggle("brew-view",p==="brew");document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==p);document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));updateMini();window.scrollTo(0,0)}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.page));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));on("floatingTimer","click",()=>{prepTimerRecipe();show("timer");renderTimer()});on("timerBackBrew","click",()=>show("brew"));on("timerBackHome","click",()=>show("home"));
-const settingsFields=["brewName","dose","water","shotYield","shotCount","temp","grind","bloom","bloomWater","preinfusion","targetTime","pours"];const ratingFields=["sweet","fruit","floral","overall"];const norm=s=>String(s||"").trim().toLowerCase();
+const settingsFields=["brewName","dose","water","shotYield","shotCount","temp","grind","bloom","bloomWater","preinfusion","targetTime","pours","pourCount"];const ratingFields=["sweet","fruit","floral","overall"];const norm=s=>String(s||"").trim().toLowerCase();
 const grind=["","EF1","EF2","EF3","EFF","F1","F2","F3","FM","M1","M2","M3","MC","C1","C2","C3"];$("grind").innerHTML=grind.map(g=>'<option>'+g+'</option>').join("");
 function selectGrind(value){const v=String(value??"");const control=$("grind");control.querySelectorAll("option[data-legacy]").forEach(o=>o.remove());if(v&&!grind.includes(v)){const option=document.createElement("option");option.value=v;option.textContent=v+" (historical setting)";option.dataset.legacy="true";control.appendChild(option)}control.value=v;}
 function last(){return brews.filter(b=>norm(b.bean)===norm($("bean").value)&&norm(b.method)===norm($("method").value)).sort((a,b)=>String(b.created).localeCompare(String(a.created)))[0]||null}
@@ -139,6 +139,8 @@ function renderMethodFields(){
  $("targetTimeField").firstChild.textContent=shot?"Target shot time (m:ss)":"Target completion (m:ss)";
  $("actualTimeField").firstChild.textContent=shot?"Actual shot time (m:ss)":"Actual completion (m:ss)";
  $("drinkTotal").hidden=!americano;
+ $("pourPlanner").hidden=shot;
+ $("manualPourDetails").hidden=shot;
  $("ratio").title=shot?"Total espresso yield divided by total dry dose":"Brewing water divided by dry coffee dose";
  if(americano)updateShotTotals();
 }
@@ -156,12 +158,39 @@ function applyRatioTarget(){
  $("water").value=String(Number((dose*target).toFixed(1)));
  adjustPourTargets();ratio();changes();
 }
+function pourCount(){return Math.max(1,Math.min(6,Number($("pourCount").value)||3))}
 function defaultPourSchedule(method,water,bloomSeconds){
- const w=Number(water)>0?Number(water):450, bloomG=Math.min(w,Number((3*Number($("dose").value||30)).toFixed(1)));
- const bloomT=Number(bloomSeconds)>0?Number(bloomSeconds):45;
- const finish=method==="Chemex"?"4:30":"3:30";
- const t=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
- return [[t(0),bloomG,"Bloom"],[t(bloomT),Math.round(w*.4),"Second pour"],["1:30",Math.round(w*.7),"Third pour"],["2:15",w,"Final pour"],[finish,w,"Estimated finish"]].map(row=>row.join("|")).join("\n");
+ const w=Number(water)>0?Number(water):450,dose=Number($("dose").value)>0?Number($("dose").value):30;
+ const bloomG=Math.min(w,Number((dose*3).toFixed(1))),bloomT=Math.max(1,Math.round(Number(bloomSeconds)||45));
+ const finish=Math.max(bloomT+30,parseTime($("targetTime").value)|| (method==="Chemex"?270:210));
+ const n=pourCount(),gap=Math.max(1,(finish-bloomT)/(n+1));
+ const t=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
+ const stages=[[t(0),bloomG,"Bloom"]];
+ for(let i=1;i<=n;i++){
+   const at=Math.round(bloomT+(i-1)*gap),grams=Number((bloomG+(w-bloomG)*i/n).toFixed(1));
+   stages.push([t(at),grams,i===n?"Final pour":"Pour "+i]);
+ }
+ stages.push([t(finish),w,"Estimated finish"]);
+ return stages.map(row=>row.join("|")).join("\n");
+}
+function setPourCountFromSchedule(){
+ if(isShotBased())return;
+ const lines=String($("pours").value||"").split("\n").filter(Boolean);
+ const valid=validPours($("pours").value);
+ const n=valid?lines.filter(line=>{const parts=line.split("|");return !/bloom/i.test(parts[2]||"")&&!isCompletionStage({name:parts[2]||""})}).length:3;
+ $("pourCount").value=String(Math.max(1,Math.min(6,n||3)));
+}
+function updatePourPreview(){
+ if(isShotBased())return;
+ const lines=String($("pours").value||"").split("\n").filter(Boolean);
+ const n=lines.filter(line=>{const p=line.split("|");return !/bloom/i.test(p[2]||"")&&!isCompletionStage({name:p[2]||""})}).length;
+ $("pourPreview").textContent=n+" pours + bloom";
+}
+function generatePourSchedule(){
+ if(isShotBased())return;
+ $("bloomWater").value=String(Number((Math.min(Number($("water").value)||450,3*(Number($("dose").value)||30))).toFixed(1)));
+ $("pours").value=defaultPourSchedule($("method").value,$("water").value,$("bloom").value);
+ updatePourPreview();
 }
 function validPours(raw){
  const rows=String(raw||"").split("\n").filter(x=>x.trim());
@@ -175,26 +204,33 @@ function ensurePourSchedule(){
 }
 function adjustPourTargets(){
  if(isShotBased())return;
+ // A manually edited schedule is retained until the pour count is changed.
  const w=Number($("water").value),dose=Number($("dose").value);
  if(!(w>0&&dose>0))return;
- const bloomG=Number(Math.min(w,dose*3).toFixed(1));
- $("bloomWater").value=String(bloomG);
- if(!validPours($("pours").value)){ensurePourSchedule();return;}
- const rows=$("pours").value.trim().split("\n").filter(Boolean).map(line=>line.split("|"));
- const prev=Number(rows.at(-1)?.[1]);
- if(!(prev>0))return;
- rows.forEach((v,i)=>{
-   if(i===0){v[0]="0:00";v[1]=String(bloomG);v[2]="Bloom";}
-   else if(i===1 && !isCompletionStage({name:v[2]}))v[0]=fmt(Number($("bloom").value)||45);
-   if(i>0)v[1]=String(Math.max(bloomG,Math.min(w,Math.round(Number(v[1])/prev*w))));
- });
- $("pours").value=rows.map(v=>v.join("|")).join("\n");
+ const previous=Number($("bloomWater").value)||0;
+ const newBloom=Math.min(w,Number((dose*3).toFixed(1)));
+ const lines=$("pours").value.split("\n").filter(Boolean);
+ const oldFinal=Number(lines.at(-1)?.split("|")[1]);
+ $("bloomWater").value=String(newBloom);
+ if(!validPours($("pours").value)||!(oldFinal>0)){generatePourSchedule();return}
+ $("pours").value=lines.map((line,i)=>{
+   const parts=line.split("|");
+   const original=Number(parts[1]);
+   if(i===0){parts[0]="0:00";parts[1]=String(newBloom);parts[2]="Bloom";}
+   else {
+     const frac=oldFinal>previous?(original-previous)/(oldFinal-previous):original/oldFinal;
+     parts[1]=String(Number((newBloom+Math.max(0,Math.min(1,frac))*(w-newBloom)).toFixed(1)));
+   }
+   return parts.join("|");
+ }).join("\n");
+ updatePourPreview();
 }
 function isCompletionStage(step){return /^(target completion|estimated finish|finish target|finished)$/i.test(String(step?.name||"").trim())}
 function prepTimerRecipe(){
  if(isShotBased())return;
  ensurePourSchedule();
  adjustPourTargets();
+ updatePourPreview();
 }
 on("ratioTarget","change",applyRatioTarget);
 on("ratioTarget","keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyRatioTarget()}});
@@ -228,7 +264,7 @@ function autofill(){
      else $(f).value=previous[f];
    }
  });
- if(!isShotBased())prepTimerRecipe();
+ if(!isShotBased()){prepTimerRecipe();setPourCountFromSchedule();updatePourPreview();}
  resetTimer();
  ["actualTime","notes",...ratingFields].forEach(f=>$(f).value="");
  if(isAmericano())loadShotDetails(previous);
@@ -237,7 +273,7 @@ function autofill(){
  changes();
 }
 function updateActiveStatus(){const b=brews.find(x=>x.id===activeBrewId);$("brewTitle").textContent=b?"Edit Existing Brew":"New Brew";$("activeStatus").textContent=b?"Editing existing brew. Original date: "+(b.created&&Number.isFinite(Date.parse(b.created))?new Date(b.created).toLocaleString():"Imported — date unknown")+". Save Changes keeps this date and updates this record.":"New brew — Save New Brew creates one record."; $("saveBrew").textContent=b?"Save Changes to Existing Brew":"Save New Brew";$("saveAsNewBrew").hidden=!b;}
-function openBrewRecord(b,keepTimer=false){loadingBrew=true;activeBrewId=b.id;localStorage.setItem("cl_active_brew_id",b.id);$("bean").value=b.bean||"";renderMethods();$("method").value=b.method||methods[0];$("roaster").value=b.roaster||"";for(const f of [...settingsFields,"actualTime","notes",...ratingFields]){if(f==="grind")selectGrind(b[f]);else $(f).value=b[f]??"";}previous=b;loadingBrew=false;if(isAmericano())loadShotDetails(b);if(!isShotBased())prepTimerRecipe();if(!keepTimer)resetTimer();renderMethodFields();ratio();updateActiveStatus();show("brew")}
+function openBrewRecord(b,keepTimer=false){loadingBrew=true;activeBrewId=b.id;localStorage.setItem("cl_active_brew_id",b.id);$("bean").value=b.bean||"";renderMethods();$("method").value=b.method||methods[0];$("roaster").value=b.roaster||"";for(const f of [...settingsFields,"actualTime","notes",...ratingFields]){if(f==="grind")selectGrind(b[f]);else $(f).value=b[f]??"";}previous=b;loadingBrew=false;if(isAmericano())loadShotDetails(b);if(!isShotBased()){prepTimerRecipe();setPourCountFromSchedule();updatePourPreview();}if(!keepTimer)resetTimer();renderMethodFields();ratio();updateActiveStatus();show("brew")}
 function render(){renderMethods();renderMethodFields();const options=[...new Set([...beans.map(b=>b.name),...brews.map(b=>b.bean)].filter(Boolean))].sort();$("beanOptions").innerHTML=options.map(x=>'<option value="'+enc(x)+'">').join("");$("beanList").innerHTML=beans.map(b=>'<div class="item"><h3>'+enc(b.name)+'</h3><p>'+enc([b.roaster,b.roast,b.origin].filter(Boolean).join(" · "))+'</p><p class="muted">'+enc(b.tasting)+'</p><div class="actions"><button data-bean-action="use" data-id="'+enc(b.id)+'">Use</button><button data-bean-action="edit" data-id="'+enc(b.id)+'">Edit</button><button data-bean-action="delete" data-id="'+enc(b.id)+'">Delete</button></div></div>').join("")||"<p>No saved beans yet.</p>";renderHistory();renderFeedback();renderErrors()}
 let historyLimit=100;
 const historyFilterIds=["search","searchNotes","filterMethod","filterBean","filterRoaster","filterRatio","filterTemp","historySort"];
@@ -259,7 +295,7 @@ function renderHistory(){
 function updateHistoryMore(){$("historyMore").hidden=!$("historyList").textContent.includes("Showing additional matches below.")}
 function renderFeedback(){$("feedbackList").innerHTML='<p class="muted">'+feedback.length+' saved notes</p>'+feedback.map(n=>'<div class="item"><strong>'+enc(n.type)+'</strong> <small>'+enc(new Date(n.at).toLocaleString())+'</small><p>'+enc(n.text)+'</p><small>'+enc(n.context||"")+'</small><div class="actions"><button data-fdelete="'+enc(n.id)+'">Delete</button></div></div>').join("")}
 function renderErrors(){$("errorList").innerHTML='<p class="muted">'+errors.length+' recorded errors</p>'+errors.slice(0,10).map(e=>'<div class="item"><small>'+enc(e.at)+' · '+enc(e.from)+'</small><p>'+enc(e.message)+'</p></div>').join("")}
-for(const id of ["bean","method"])on(id,"change",()=>{if(id==="method"&&$("method").value==="__add__"){const name=prompt("Name your new brewing method:");if(name&&name.trim()){addCustomMethod(name.trim());$("method").value=name.trim()}else $("method").value=methods[0];}autofill()});settingsFields.forEach(id=>on(id,"input",()=>{if(id==="water"||id==="dose")ratio();else if(id!=="ratioTarget")ratio();changes()}));on("water","change",adjustPourTargets);on("dose","change",adjustPourTargets);on("bloom","change",()=>{if(!isShotBased())prepTimerRecipe()});
+for(const id of ["bean","method"])on(id,"change",()=>{if(id==="method"&&$("method").value==="__add__"){const name=prompt("Name your new brewing method:");if(name&&name.trim()){addCustomMethod(name.trim());$("method").value=name.trim()}else $("method").value=methods[0];}autofill()});settingsFields.forEach(id=>on(id,"input",()=>{if(id==="water"||id==="dose")ratio();else if(id!=="ratioTarget")ratio();changes()}));on("water","change",adjustPourTargets);on("dose","change",adjustPourTargets);on("bloom","change",()=>{if(!isShotBased())generatePourSchedule()});on("targetTime","change",()=>{if(!isShotBased())generatePourSchedule()});on("pourCount","change",()=>{generatePourSchedule();changes()});on("pours","input",()=>{updatePourPreview();changes()});
 on("newBrew","click",()=>{activeBrewId=null;localStorage.removeItem("cl_active_brew_id");$("brewForm").reset();$("bean").value="";$("brewName").value="";previous=null;autofill();updateActiveStatus();renderMethodFields();ratio();toast("New brew started")});
 function saveBrewRecord(mode){
  const existing=brews.find(x=>x.id===activeBrewId);
