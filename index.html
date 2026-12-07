@@ -613,10 +613,11 @@ on("askAI","click",async()=>{
  const data=buildBrewHistoryForChatGPT();
  if(!data){toast("Choose coffee beans and method first.");return}
  if(!confirm("Copy all "+data.count+" saved brews for this bean and method, plus the current recipe, to ChatGPT?"))return;
+ // Open during the tap event; mobile Chrome can block windows opened after await.
+ const chatTab=window.open("https://chatgpt.com/","_blank","noopener");
  try{
   await navigator.clipboard.writeText(data.message);
-  toast(data.count+" saved brews copied. Paste into ChatGPT.");
-  window.open("https://chatgpt.com/","_blank","noopener");
+  toast(data.count+" saved brews copied. Paste into ChatGPT."+(chatTab?"":" Open ChatGPT to paste."));
  }catch(ex){
   record(ex,"ask-chatgpt-copy");
   try{window.prompt("Clipboard unavailable. Copy this text for ChatGPT:",data.message)}
