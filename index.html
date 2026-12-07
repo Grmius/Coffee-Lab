@@ -101,6 +101,22 @@ body.large-text #floatingTimer,body.large-text .feedback-btn{font-size:15px;min-
 #brew .pour-colon{flex:0 0 auto;font-weight:900;font-size:18px;color:var(--blue)}
 #brew .pour-edit-head,#brew .pour-edit-row{grid-template-columns:minmax(68px,1fr) minmax(100px,1.35fr) minmax(76px,1fr)}
 @media(max-width:420px){#brew .pour-edit-head,#brew .pour-edit-row{grid-template-columns:minmax(62px,1fr) minmax(98px,1.3fr) minmax(72px,1fr);gap:5px}}
+
+/* v0.9.2 visible pour schedule and inline validation */
+.pour-validation{color:#8a1b13;background:#fff0e9;border:1px solid #d87b71;border-radius:9px;padding:8px 10px;font-weight:700;font-size:13px;margin:7px 0}
+body.dark .pour-validation{background:#46201e;color:#ffe6df}
+#timer .timer-schedule{background:color-mix(in srgb,var(--blue) 6%,var(--card));border:1px solid var(--border);border-radius:10px;padding:4px 8px;text-align:left;margin:4px 0;min-height:0}
+#timer .timer-schedule>strong{display:block;text-align:center;font-size:12px}
+#timer #timerSchedule{max-height:min(19dvh,132px);overflow-y:auto;overscroll-behavior:contain}
+#timer .timer-schedule-row{display:grid;grid-template-columns:43px 1fr 58px;gap:5px;font-size:12px;line-height:1.3;padding:2px 4px;border-radius:5px}
+#timer .timer-schedule-row strong{text-align:right}
+#timer .timer-schedule-row.active{background:color-mix(in srgb,var(--blue) 18%,var(--card));font-weight:800}
+#timer .timer-schedule-row:last-child{opacity:.72}
+#timer #start:disabled{opacity:.45}
+body.timer-view #timer .ring{--timer-size:min(43vw,23dvh,175px)}
+body.timer-view #timer #timerSchedule{max-height:min(18dvh,126px)}
+body.large-text #timer .timer-schedule-row{font-size:13px}
+@media(max-height:680px){body.timer-view #timer .ring{--timer-size:min(40vw,20dvh,145px)}body.timer-view #timer #timerSchedule{max-height:15dvh}}
 </style></head><body><header><div><span id="lion" class="lion">🦁</span><div><small>DETROIT · COFFEE LAB</small><h1>BREW DAY</h1><div style="font-size:12px">Lions Edition · Personalized coffee journal <strong style="padding-left:8px;color:#fff" id="buildVersion">v0.9.2</strong></div></div><button id="textToggle" aria-pressed="false" title="Toggle larger text">A⁺ Text</button></div><img class="brand-logo" alt="Official Detroit Lions logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/det.png"></header><main><nav><button data-page="home" class="active">🏠 Home</button><button data-page="brew">☕ Brew</button><button data-page="timer">⏱ Timer</button><button data-page="beans">🫘 Beans</button><button data-page="history">📊 History</button><button data-page="settings">⚙ Settings</button></nav>
 <div id="miniTimer" class="mini" hidden><span id="miniLabel">☕ Brewing</span><button id="miniGo">View Timer ↗</button></div><section id="home"><div class="card"><h2>☕ Coffee Lab Dashboard</h2><div class="home-menu">
 <button class="home-card" data-go="brew"><span class="symbol">☕</span><span><span class="label">Brew Coffee</span><span class="desc">Prepare a recipe and record your results</span></span><span class="chevron">›</span></button>
@@ -283,6 +299,7 @@ function generatePourSchedule(){
  $("bloomWater").value=String(Number((Math.min(Number($("water").value)||450,3*(Number($("dose").value)||30))).toFixed(1)));
  $("pours").value=defaultPourSchedule($("method").value,$("water").value,$("bloom").value);
  updatePourPreview();
+ validateCurrentPourSchedule();
 }
 function validPours(raw){
  const rows=String(raw||"").split("\n").filter(x=>x.trim());
@@ -323,8 +340,8 @@ function isCompletionStage(step){return /^(target completion|estimated finish|fi
 function prepTimerRecipe(){
  if(isShotBased())return;
  if(!isManualPours())generatePourSchedule();
- else ensurePourSchedule();
  updatePourPreview();
+ validateCurrentPourSchedule();
 }
 on("ratioTarget","change",applyRatioTarget);
 on("ratioTarget","keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyRatioTarget()}});
@@ -389,7 +406,7 @@ function renderHistory(){
 function updateHistoryMore(){$("historyMore").hidden=!$("historyList").textContent.includes("Showing additional matches below.")}
 function renderFeedback(){$("feedbackList").innerHTML='<p class="muted">'+feedback.length+' saved notes</p>'+feedback.map(n=>'<div class="item"><strong>'+enc(n.type)+'</strong> <small>'+enc(new Date(n.at).toLocaleString())+'</small><p>'+enc(n.text)+'</p><small>'+enc(n.context||"")+'</small><div class="actions"><button data-fdelete="'+enc(n.id)+'">Delete</button></div></div>').join("")}
 function renderErrors(){$("errorList").innerHTML='<p class="muted">'+errors.length+' recorded errors</p>'+errors.slice(0,10).map(e=>'<div class="item"><small>'+enc(e.at)+' · '+enc(e.from)+'</small><p>'+enc(e.message)+'</p></div>').join("")}
-for(const id of ["bean","method"])on(id,"change",()=>{if(id==="method"&&$("method").value==="__add__"){const name=prompt("Name your new brewing method:");if(name&&name.trim()){addCustomMethod(name.trim());$("method").value=name.trim()}else $("method").value=methods[0];}autofill()});settingsFields.forEach(id=>on(id,"input",()=>{if(id==="water"||id==="dose")ratio();else if(id!=="ratioTarget")ratio();changes()}));on("water","change",adjustPourTargets);on("dose","change",adjustPourTargets);on("bloom","change",()=>{if(!isShotBased()&&!isManualPours())generatePourSchedule()});on("targetTime","change",()=>{if(!isShotBased()&&!isManualPours())generatePourSchedule()});on("pourCount","change",()=>{setManualPourMode(false);generatePourSchedule();changes()});on("manualPourMode","change",()=>{setManualPourMode($("manualPourMode").checked);if(!isManualPours())generatePourSchedule();else updatePourPreview();changes()});on("pours","input",()=>{updatePourPreview();changes()});
+for(const id of ["bean","method"])on(id,"change",()=>{if(id==="method"&&$("method").value==="__add__"){const name=prompt("Name your new brewing method:");if(name&&name.trim()){addCustomMethod(name.trim());$("method").value=name.trim()}else $("method").value=methods[0];}autofill()});settingsFields.forEach(id=>on(id,"input",()=>{if(id==="water"||id==="dose")ratio();else if(id!=="ratioTarget")ratio();changes()}));on("water","change",adjustPourTargets);on("dose","change",adjustPourTargets);on("bloom","change",()=>{if(!isShotBased()&&!isManualPours())generatePourSchedule()});on("targetTime","change",()=>{if(!isShotBased()&&!isManualPours())generatePourSchedule()});on("pourCount","change",()=>{setManualPourMode(false);generatePourSchedule();changes()});on("manualPourMode","change",()=>{setManualPourMode($("manualPourMode").checked);if(!isManualPours())generatePourSchedule();else updatePourPreview();validateCurrentPourSchedule();changes()});on("pours","input",()=>{updatePourPreview();validateCurrentPourSchedule();changes()});
 on("newBrew","click",()=>{activeBrewId=null;localStorage.removeItem("cl_active_brew_id");$("brewForm").reset();$("bean").value="";$("brewName").value="";previous=null;autofill();updateActiveStatus();renderMethodFields();ratio();toast("New brew started")});
 function saveBrewRecord(mode){
  const existing=brews.find(x=>x.id===activeBrewId);
@@ -449,7 +466,17 @@ let elapsed=0,startedAt=0,interval=null,running=false,lastAudioSecond=-1,burstTi
 function timerRecipeKey(){return [norm($("bean").value),$("method").value,activeBrewId||""].join("|")}function persistTimer(){save("timer",{running,elapsed,startedAt,recipeKey:timerRecipeKey()})}
 function updateMini(){const el=$("miniTimer");el.hidden=!running||currentPage==="timer";$("miniLabel").textContent="☕ "+fmt(elapsed)+" · "+($("stage").textContent||"Brewing")}
 on("miniGo","click",()=>show("timer"));
+function renderTimerSchedule(steps,valid){
+ const list=$("timerSchedule");
+ list.innerHTML=steps.map(step=>{
+  const active=valid&&step.at<=elapsed&&(!isCompletionStage(step));
+  return '<div class="timer-schedule-row'+(active?' active':'')+'"><span>'+enc(fmt(step.at))+'</span><span>'+enc(step.name)+'</span><strong>'+enc(step.grams)+'g</strong></div>';
+ }).join("");
+ list.classList.toggle("invalid",!valid);
+}
 function renderTimer(){
+ const valid=validateCurrentPourSchedule();if(!valid&&running){clearInterval(interval);interval=null;running=false;startedAt=0;$("start").textContent="▶ Start";persistTimer()}
+ $("start").disabled=!valid;
  const steps=stages(),pours=steps.filter(step=>!isCompletionStage(step)),finish=steps.find(isCompletionStage),end=Math.max(1,finish?.at??steps.at(-1)?.at??210);
  const current=[...pours].reverse().find(x=>x.at<=elapsed)||pours[0],upcoming=pours.find(x=>x.at>elapsed);
  const remaining=upcoming?upcoming.at-elapsed:null,warn=remaining!=null&&remaining>0&&remaining<=Number(alerts.warnDuration);
@@ -462,15 +489,17 @@ function renderTimer(){
  $("ring").style.setProperty("--pct",Math.min(100,100*elapsed/end)+"%");
  $("ring").classList.toggle("warning",Boolean(warn&&alerts.visualPulse));
  $("countdown").textContent=warn?remaining+" · NEXT POUR":"";
+ renderTimerSchedule(steps,valid);
  updateMini();
 }
-function tickTimer(){if(!running)return;const nextElapsed=Math.floor((Date.now()-startedAt)/1000),steps=stages();if(nextElapsed!==elapsed){const previous=elapsed;elapsed=nextElapsed;const transition=steps.filter(step=>step.at>previous&&step.at<=elapsed&&step.at>0&&!isCompletionStage(step));if(transition.length){soundStage();$("ring").classList.add("bang");clearTimeout(burstTimeout);burstTimeout=setTimeout(()=>$("ring").classList.remove("bang"),1200)}else{const nearest=steps.find(step=>step.at>elapsed&&!isCompletionStage(step));if(nearest&&nearest.at-elapsed<=Number(alerts.warnDuration)&&nearest.at-elapsed>0&&lastAudioSecond!==elapsed){lastAudioSecond=elapsed;soundTick()}}persistTimer()}renderTimer()}
+function tickTimer(){if(!running)return;if(!validateCurrentPourSchedule()){resetTimer();return;}const nextElapsed=Math.floor((Date.now()-startedAt)/1000),steps=stages();if(nextElapsed!==elapsed){const previous=elapsed;elapsed=nextElapsed;const transition=steps.filter(step=>step.at>previous&&step.at<=elapsed&&step.at>0&&!isCompletionStage(step));if(transition.length){soundStage();$("ring").classList.add("bang");clearTimeout(burstTimeout);burstTimeout=setTimeout(()=>$("ring").classList.remove("bang"),1200)}else{const nearest=steps.find(step=>step.at>elapsed&&!isCompletionStage(step));if(nearest&&nearest.at-elapsed<=Number(alerts.warnDuration)&&nearest.at-elapsed>0&&lastAudioSecond!==elapsed){lastAudioSecond=elapsed;soundTick()}}persistTimer()}renderTimer()}
 function resetTimer(){if(interval)clearInterval(interval);clearTimeout(burstTimeout);interval=null;running=false;elapsed=0;startedAt=0;lastAudioSecond=-1;$("ring").classList.remove("bang");$("start").textContent="▶ Start";persistTimer();renderTimer()}
-on("start","click",async()=>{await unlockAudio();if(running){tickTimer();running=false;clearInterval(interval);interval=null;$("start").textContent="▶ Resume"}else{startedAt=Date.now()-1000*elapsed;running=true;interval=setInterval(tickTimer,250);$("start").textContent="Ⅱ Pause"}persistTimer();renderTimer()});
+on("start","click",async()=>{if(!validateCurrentPourSchedule()){renderTimer();return}await unlockAudio();if(running){tickTimer();running=false;clearInterval(interval);interval=null;$("start").textContent="▶ Resume"}else{startedAt=Date.now()-1000*elapsed;running=true;interval=setInterval(tickTimer,250);$("start").textContent="Ⅱ Pause"}persistTimer();renderTimer()});
 on("finishBrew","click",()=>{if(running){elapsed=Math.floor((Date.now()-startedAt)/1000);running=false;clearInterval(interval);interval=null}$("actualTime").value=fmt(elapsed);$("start").textContent="▶ Resume";persistTimer();renderTimer();show("brew");toast("Actual time captured — rate and save this brew")});on("ring","click",()=>$("start").click());on("ring","keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("start").click()}});on("resetTimer","click",resetTimer);on("toTimer","click",()=>{prepTimerRecipe();show("timer");renderTimer()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)tickTimer()});
 function recoverTimer(){
  const saved=read(keys.timer,null);
+ if(!validateCurrentPourSchedule()){resetTimer();return;}
  if(!saved||saved.recipeKey!==timerRecipeKey()){resetTimer();return;}
  elapsed=Math.max(0,Number(saved.elapsed)||0);
  startedAt=Number(saved.startedAt)||0;
