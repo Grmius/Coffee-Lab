@@ -307,7 +307,7 @@ on("timerValidation","click",()=>{
  setManualPourMode(true);
  renderPourEditor();
  const field=$("pourEditor").querySelector('input[data-pour-row="'+Math.max(0,row)+'"][data-pour-part="min"]')||$("pourEditor").querySelector("input[data-pour-part]");
- if(field){field.scrollIntoView({block:"center",behavior:"smooth"});field.focus({preventScroll:true});field.select();}
+ if(field){field.scrollIntoView({block:"center",behavior:"smooth"});field.focus({preventScroll:true});}
 });
 function validateCurrentPourSchedule(){
  if(isShotBased()){showPourWarning("");return true}
