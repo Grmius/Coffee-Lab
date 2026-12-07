@@ -507,8 +507,9 @@ function renderWaterTypes(selected){
 function addWaterType(name){
  const value=String(name||"").trim();
  if(!value||value==="__add__")return false;
- if(![...standardWaterTypes,...waterTypes].some(x=>norm(x)===norm(value))){waterTypes.push(value);save("waterTypes",waterTypes)}
- renderWaterTypes(value);return true;
+ const existing=[...standardWaterTypes,...waterTypes,...brews.map(b=>b.waterType).filter(Boolean)].find(x=>norm(x)===norm(value));
+ if(!existing){waterTypes.push(value);save("waterTypes",waterTypes)}
+ renderWaterTypes(existing||value);return true;
 }
 on("waterType","change",()=>{
  if($("waterType").value!=="__add__")return;
