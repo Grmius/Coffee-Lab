@@ -413,6 +413,7 @@ function autofill(){
  activeBrewId=null;localStorage.removeItem("cl_active_brew_id");
  previous=last();
  const method=$("method").value;
+ renderMethodFields(); // Configure method-specific pour options before applying defaults.
  const bean=beans.find(x=>norm(x.name)===norm($("bean").value)&&(!$("roaster").value||norm(x.roaster)===norm($("roaster").value)))||beans.find(x=>norm(x.name)===norm($("bean").value));
  // Prevent values from a different brewing method carrying over.
  for(const f of settingsFields){
