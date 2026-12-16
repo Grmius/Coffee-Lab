@@ -428,7 +428,7 @@ function autofill(){
  $("shotYield").value=isShotBased()?"27":"";
  $("bloom").value=isShotBased()?"":isFrenchPress()?"0":"45";
  $("bloomWater").value=isShotBased()?"":String(Number((Number($("dose").value)*3).toFixed(1)));
- $("targetTime").value=isShotBased()?"0:27":method==="Chemex"?"4:30":"3:30";
+ $("targetTime").value=isShotBased()?"0:27":isFrenchPress()?"4:00":method==="Chemex"?"4:30":"3:30";
  $("pours").value=isShotBased()?"":defaultPourSchedule(method,$("water").value,$("bloom").value);
  $("roaster").value=bean?.roaster||previous?.roaster||"";
  if(previous)settingsFields.forEach(f=>{
