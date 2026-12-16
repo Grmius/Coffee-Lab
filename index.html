@@ -14,7 +14,7 @@
 body.large-text .home-card .label{font-size:24px}body.large-text .home-card .desc{font-size:17px}
 @media(max-width:460px){.brand-logo{width:59px;height:59px}.home-card .label{font-size:18px}.home-card .desc{font-size:12px}nav{overflow-x:auto}}
 [hidden]{display:none!important}
-/* v0.10.3: one-screen mobile timer and floating Brew shortcut */
+/* v0.10.4: one-screen mobile timer and floating Brew shortcut */
 #floatingTimer{display:none;position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:19;background:var(--blue);color:white;border:2px solid #d4e2ef;box-shadow:0 4px 16px #0005;border-radius:28px;padding:13px 18px;min-height:54px;font-size:18px}
 body.brew-view #floatingTimer{display:block}
 body.brew-view .feedback-btn{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
@@ -45,7 +45,7 @@ body.timer-view #timer .actions button,body.large-text.timer-view #timer .action
  body.timer-view #timer .timer-brand img{width:22px;height:22px}
 }
 
-/* v0.10.3 compact mobile brew layout */
+/* v0.10.4 compact mobile brew layout */
 #brew>.card{padding:11px 12px}
 #brew h2{margin-bottom:6px}
 #brew #autofill,#brew #activeStatus{font-size:12px;padding:6px 8px;margin:5px 0}
@@ -70,7 +70,7 @@ body.large-text #brew details summary{font-size:18px}
 body.large-text #brew .pour-preview{font-size:15px}
 @media(max-width:420px){#brew .grid{grid-template-columns:1fr 1fr}#brew #americanoShots .grid{grid-template-columns:1fr 1fr}}
 
-/* v0.10.3: Align grinder input to temperature input in compact grid */
+/* v0.10.4: Align grinder input to temperature input in compact grid */
 #brew .grid>label{display:flex;flex-direction:column;justify-content:flex-end;align-self:stretch;min-width:0}
 #brew .grid>label>input,#brew .grid>label>select{margin-top:auto}
 #brew .grid>label#grindField{padding-top:0}
@@ -81,7 +81,7 @@ body.large-text #brew .pour-preview{font-size:15px}
 #brew #pours[disabled]{opacity:.65}
 body.large-text #brew #manualPourDetails .muted{font-size:15px}
 
-/* v0.10.3: editable advanced pour rows and smaller floating controls */
+/* v0.10.4: editable advanced pour rows and smaller floating controls */
 #brew #pourEditor{padding:7px 0}
 #brew .pour-edit-head,#brew .pour-edit-row{display:grid;grid-template-columns:minmax(72px,1fr) minmax(84px,1fr) minmax(84px,1fr);gap:7px;align-items:center}
 #brew .pour-edit-head{font-size:12px;font-weight:750;color:var(--muted);padding:4px 2px}
@@ -94,7 +94,7 @@ body.brew-view .feedback-btn{bottom:calc(61px + env(safe-area-inset-bottom,0px))
 body.large-text #floatingTimer,body.large-text .feedback-btn{font-size:15px;min-height:44px;padding:8px 11px}
 @media(max-width:420px){#brew .pour-edit-head,#brew .pour-edit-row{grid-template-columns:minmax(65px,1fr) minmax(78px,1fr) minmax(78px,1fr);gap:5px}}
 
-/* v0.10.3 two-part numeric time fields in manual pour schedule */
+/* v0.10.4 two-part numeric time fields in manual pour schedule */
 #brew .pour-time-pair{display:flex;align-items:center;gap:2px;min-width:0}
 #brew .pour-time-pair input{min-width:0;flex:1 1 0;width:0;text-align:center;padding:7px 1px;appearance:textfield;-moz-appearance:textfield}
 #brew .pour-time-pair input::-webkit-inner-spin-button,#brew .pour-time-pair input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
@@ -102,7 +102,7 @@ body.large-text #floatingTimer,body.large-text .feedback-btn{font-size:15px;min-
 #brew .pour-edit-head,#brew .pour-edit-row{grid-template-columns:minmax(68px,1fr) minmax(100px,1.35fr) minmax(76px,1fr)}
 @media(max-width:420px){#brew .pour-edit-head,#brew .pour-edit-row{grid-template-columns:minmax(62px,1fr) minmax(98px,1.3fr) minmax(72px,1fr);gap:5px}}
 
-/* v0.10.3 visible pour schedule and inline validation */
+/* v0.10.4 visible pour schedule and inline validation */
 #manualPourDetails #pourValidation{position:sticky;bottom:5px;z-index:5}
 .pour-validation{color:#8a1b13;background:#fff0e9;border:1px solid #d87b71;border-radius:9px;padding:8px 10px;font-weight:700;font-size:13px;margin:7px 0}
 body.dark .pour-validation{background:#46201e;color:#ffe6df}
@@ -119,24 +119,24 @@ body.timer-view #timer #timerSchedule{max-height:min(18dvh,126px)}
 body.large-text #timer .timer-schedule-row{font-size:13px}
 @media(max-height:680px){body.timer-view #timer .ring{--timer-size:min(40vw,20dvh,145px)}body.timer-view #timer #timerSchedule{max-height:15dvh}}
 
-/* v0.10.3: move next-pour label outside circle; actionable warnings */
+/* v0.10.4: move next-pour label outside circle; actionable warnings */
 body.timer-view #timer .next-pour-label{font-weight:700;color:var(--muted);font-size:clamp(13px,2.1vh,17px);line-height:1.3;text-align:center;margin:1px 0 3px}
 body.large-text.timer-view #timer .next-pour-label{font-size:clamp(15px,2.3vh,19px)}
 #timer .pour-warning-button{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;line-height:1.4}
 #timer .pour-warning-button[hidden]{display:none}
 #timer .pour-warning-button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
-/* v0.10.3: distinguish total pouring stages from the estimated finish */
+/* v0.10.4: distinguish total pouring stages from the estimated finish */
 #brew .pour-finish-readonly{background:color-mix(in srgb,var(--blue) 7%,var(--card));border-radius:7px;padding:9px 5px;margin-top:3px}
 #brew .pour-finish-readonly .readonly-time{font-weight:750;text-align:center;white-space:nowrap}
 #brew .pour-finish-readonly strong{text-align:center;font-size:13px}
 
-/* v0.10.3: finish time editor; Samsung Next-key field navigation */
+/* v0.10.4: finish time editor; Samsung Next-key field navigation */
 #brew .pour-finish-readonly .pour-time-pair input{background:var(--card)}
 
-/* v0.10.3 compact target-time message inside the timer */
+/* v0.10.4 compact target-time message inside the timer */
 body.timer-view #timer #stage{max-width:90%;text-align:center;line-height:1.15;letter-spacing:.5px;overflow-wrap:normal}
-</style></head><body><header><div><span id="lion" class="lion">🦁</span><div><small>DETROIT · COFFEE LAB</small><h1>BREW DAY</h1><div style="font-size:12px">Lions Edition · Personalized coffee journal <strong style="padding-left:8px;color:#fff" id="buildVersion">v0.10.3</strong></div></div><button id="textToggle" aria-pressed="false" title="Toggle larger text">A⁺ Text</button></div><img class="brand-logo" alt="Official Detroit Lions logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/det.png"></header><main><nav><button data-page="home" class="active">🏠 Home</button><button data-page="brew">☕ Brew</button><button data-page="timer">⏱ Timer</button><button data-page="beans">🫘 Beans</button><button data-page="history">📊 History</button><button data-page="settings">⚙ Settings</button></nav>
+</style></head><body><header><div><span id="lion" class="lion">🦁</span><div><small>DETROIT · COFFEE LAB</small><h1>BREW DAY</h1><div style="font-size:12px">Lions Edition · Personalized coffee journal <strong style="padding-left:8px;color:#fff" id="buildVersion">v0.10.4</strong></div></div><button id="textToggle" aria-pressed="false" title="Toggle larger text">A⁺ Text</button></div><img class="brand-logo" alt="Official Detroit Lions logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/det.png"></header><main><nav><button data-page="home" class="active">🏠 Home</button><button data-page="brew">☕ Brew</button><button data-page="timer">⏱ Timer</button><button data-page="beans">🫘 Beans</button><button data-page="history">📊 History</button><button data-page="settings">⚙ Settings</button></nav>
 <div id="miniTimer" class="mini" hidden><span id="miniLabel">☕ Brewing</span><button id="miniGo">View Timer ↗</button></div><section id="home"><div class="card"><h2>☕ Coffee Lab Dashboard</h2><div class="home-menu">
 <button class="home-card" data-go="brew"><span class="symbol">☕</span><span><span class="label">Brew Coffee</span><span class="desc">Prepare a recipe and record your results</span></span><span class="chevron">›</span></button>
 <button class="home-card" data-go="history"><span class="symbol">📖</span><span><span class="label">History</span><span class="desc">Review and compare previous brews</span></span><span class="chevron">›</span></button>
@@ -147,7 +147,7 @@ body.timer-view #timer #stage{max-width:90%;text-align:center;line-height:1.15;l
 <section id="timer" hidden><div class="card center"><div class="timer-shortcuts"><button type="button" id="timerBackBrew">← Brew</button><button type="button" id="timerBackHome">⌂ Home</button></div><div class="eyebrow">BREW STATION</div><h2>Live Brewing Timer</h2><div class="timer-brand"><img alt="Lions logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/det.png"> DEFEND THE BREW</div><p class="muted">Uses the current recipe's pour schedule</p><div id="ring" class="ring" role="button" tabindex="0" style="cursor:pointer" title="Tap to pause / start"><img class="timer-watermark" alt="" src="https://a.espncdn.com/i/teamlogos/nfl/500/det.png"><div><div class="eyebrow" id="stage">READY</div><div id="clock" class="clock">0:00</div></div></div><div id="next" class="next-pour-label">Press Start</div><div class="countdown" id="countdown"></div><div class="eyebrow">POUR TARGET</div><div id="target" class="target">60g</div><p id="instruction">Bloom</p><div class="timer-schedule"><strong>Pour schedule</strong><div id="timerSchedule" aria-label="Recipe pour schedule"></div></div><button type="button" id="timerValidation" class="pour-validation pour-warning-button" aria-label="Go to the pour schedule error" hidden></button><div class="actions"><button id="start" class="primary">▶ Start</button><button id="finishBrew" class="primary">✓ Finish Brew</button><button id="resetTimer">↻ Reset</button></div></div></section>
 <section id="beans" hidden><div class="card"><h2>Coffee Beans</h2><form id="beansForm"><input type="hidden" id="beanId"><label>Bean name<input id="beanName" required></label><div class="grid"><label>Roaster<input id="beanRoaster"></label><label>Roast<select id="beanRoast"><option></option><option>Light</option><option>Medium-light</option><option>Medium</option><option>Medium-dark</option><option>Dark</option></select></label><label>Origin<input id="beanOrigin"></label><label>Process<input id="beanProcess"></label></div><label>Bag tasting notes<input id="beanTasting"></label><label>Other notes<textarea id="beanNotes"></textarea></label><div class="actions"><button class="primary">Save Beans</button><button type="button" id="clearBean">Clear</button></div></form></div><div class="card"><h2>Saved Beans</h2><div id="beanList"></div></div></section>
 <section id="history" hidden><div class="card"><h2>Brew History</h2><label>Search bean name<input id="search" placeholder="e.g. Antigua"></label><label><input type="checkbox" id="searchNotes"> Also search tasting notes</label><div class="grid"><label>Method<select id="filterMethod"><option value="">All methods</option></select></label><label>Bean<select id="filterBean"><option value="">All beans</option></select></label><label>Roaster<select id="filterRoaster"><option value="">All roasters</option></select></label><label>Ratio (1:X)<select id="filterRatio"><option value="">All ratios</option></select></label><label>Water temperature (°F)<select id="filterTemp"><option value="">All temperatures</option></select></label><label>Sort<select id="historySort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="bean">Bean name A–Z</option><option value="rating">Highest overall rating</option></select></label></div><div class="actions"><button id="clearFilters">Clear Filters</button></div><div id="historyList"></div><button id="historyMore" hidden>Show 100 more</button></div></section>
-<section id="settings" hidden><div class="card"><h2>App Version <span id="settingsVersion">v0.10.3</span></h2><p class="muted">If the app appears out of date, check for updates below. Your brews and beans are not deleted.</p><button class="primary" id="checkUpdate">↻ Check for updates</button></div><div class="card"><h2>Backup & Restore</h2><p>Beans, brews, feedback and diagnostics are stored locally in this browser, not in your public GitHub repository.</p><button id="backup" class="primary">⬇ Download Complete Backup</button><p id="backupReminder" class="notice"></p><label>Restore a Coffee Lab backup<input type="file" id="restore" accept=".json,application/json"></label><p class="notice"><strong>Important:</strong> Browser data can be erased. Keep your backups somewhere separate, such as your computer. Restoring a backup merges records by ID.</p></div><div class="card"><h2>Feedback & Improvement Ideas</h2><button id="newFeedback" class="primary">+ Add Note</button> <button id="exportFeedback">Export Feedback</button><div id="feedbackList"></div></div><div class="card"><h2>Error / Crash Log</h2><p class="muted">Captures JavaScript errors while Coffee Lab is running. It cannot capture a full browser or phone crash.</p><button id="exportErrors">Export Error Log</button> <button id="clearErrors">Clear Errors</button><div id="errorList"></div></div><div class="card"><h2>Timer Alerts</h2><label>Stage transition sound<select id="stageSound"><option value="roar">🦁 Real Lion Roar (recording)</option><option value="gong">Stadium Gong</option><option value="horn">Stadium Horn</option><option value="bell">Classic Bell</option><option value="none">Silent</option></select></label><label>Countdown ticks<select id="tickSound"><option value="stadium">Stadium ticks</option><option value="beeps">Digital beeps</option><option value="none">Silent</option></select></label><label>Countdown warning<select id="warnDuration"><option value="5">5 seconds</option><option value="3">3 seconds</option><option value="10">10 seconds</option></select></label><label>Sound volume <input id="volume" type="range" min="0" max="100" value="55"></label><label><input type="checkbox" id="visualPulse" checked> Pulse timer before each stage</label><button id="previewRoar">▶ Preview stage sound</button><p class="muted">Sounds require tapping Start or Preview first. Alerts are most reliable while the app is visible and the screen is awake. Lion roar uses your trimmed recording (lion-roar.mp3). Other sounds are generated locally.</p></div><div class="card"><h2>Brewing Methods</h2><p class="muted">Add or remove method names. Existing brews remain saved.</p><div class="actions"><input id="methodName" placeholder="e.g. AeroPress"><button id="addMethod">+ Add Method</button></div><div id="methodsList"></div></div><div class="card"><h2>Customize</h2><label><input id="showBranding" type="checkbox" checked> Show Lions logo</label><label><input id="showWatermark" type="checkbox" checked> Show timer watermark</label><label>Text Size<select id="textSize"><option value="normal">Normal</option><option value="large">Large / Easier to read</option></select></label><div class="grid"><label>Honolulu Blue<input id="blue" type="color" value="#0076b6"></label><label>Silver<input id="silver" type="color" value="#b0b7bc"></label></div><label>Display<select id="mode"><option value="light">Light</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="showLion" checked> Show lion emblem</label><button id="defaultTheme">Reset Theme</button></div></section>
+<section id="settings" hidden><div class="card"><h2>App Version <span id="settingsVersion">v0.10.4</span></h2><p class="muted">If the app appears out of date, check for updates below. Your brews and beans are not deleted.</p><button class="primary" id="checkUpdate">↻ Check for updates</button></div><div class="card"><h2>Backup & Restore</h2><p>Beans, brews, feedback and diagnostics are stored locally in this browser, not in your public GitHub repository.</p><button id="backup" class="primary">⬇ Download Complete Backup</button><p id="backupReminder" class="notice"></p><label>Restore a Coffee Lab backup<input type="file" id="restore" accept=".json,application/json"></label><p class="notice"><strong>Important:</strong> Browser data can be erased. Keep your backups somewhere separate, such as your computer. Restoring a backup merges records by ID.</p></div><div class="card"><h2>Feedback & Improvement Ideas</h2><button id="newFeedback" class="primary">+ Add Note</button> <button id="exportFeedback">Export Feedback</button><div id="feedbackList"></div></div><div class="card"><h2>Error / Crash Log</h2><p class="muted">Captures JavaScript errors while Coffee Lab is running. It cannot capture a full browser or phone crash.</p><button id="exportErrors">Export Error Log</button> <button id="clearErrors">Clear Errors</button><div id="errorList"></div></div><div class="card"><h2>Timer Alerts</h2><label>Stage transition sound<select id="stageSound"><option value="roar">🦁 Real Lion Roar (recording)</option><option value="gong">Stadium Gong</option><option value="horn">Stadium Horn</option><option value="bell">Classic Bell</option><option value="none">Silent</option></select></label><label>Countdown ticks<select id="tickSound"><option value="stadium">Stadium ticks</option><option value="beeps">Digital beeps</option><option value="none">Silent</option></select></label><label>Countdown warning<select id="warnDuration"><option value="5">5 seconds</option><option value="3">3 seconds</option><option value="10">10 seconds</option></select></label><label>Sound volume <input id="volume" type="range" min="0" max="100" value="55"></label><label><input type="checkbox" id="visualPulse" checked> Pulse timer before each stage</label><button id="previewRoar">▶ Preview stage sound</button><p class="muted">Sounds require tapping Start or Preview first. Alerts are most reliable while the app is visible and the screen is awake. Lion roar uses your trimmed recording (lion-roar.mp3). Other sounds are generated locally.</p></div><div class="card"><h2>Brewing Methods</h2><p class="muted">Add or remove method names. Existing brews remain saved.</p><div class="actions"><input id="methodName" placeholder="e.g. AeroPress"><button id="addMethod">+ Add Method</button></div><div id="methodsList"></div></div><div class="card"><h2>Customize</h2><label><input id="showBranding" type="checkbox" checked> Show Lions logo</label><label><input id="showWatermark" type="checkbox" checked> Show timer watermark</label><label>Text Size<select id="textSize"><option value="normal">Normal</option><option value="large">Large / Easier to read</option></select></label><div class="grid"><label>Honolulu Blue<input id="blue" type="color" value="#0076b6"></label><label>Silver<input id="silver" type="color" value="#b0b7bc"></label></div><label>Display<select id="mode"><option value="light">Light</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="showLion" checked> Show lion emblem</label><button id="defaultTheme">Reset Theme</button></div></section>
 </main><button type="button" id="floatingTimer" aria-label="Open brewing timer" title="Open Timer">⏱ <span>Timer</span></button><button id="feedbackButton" class="feedback-btn">✎ Report / Suggest</button><div id="feedbackModal" class="modal" hidden><div class="card"><div class="row"><h2>Quick Feedback</h2><button id="closeFeedback">✕</button></div><p class="muted">Record a malfunction or improvement idea without leaving your brew.</p><form id="feedbackForm"><label>Type<select id="feedbackType"><option>Bug / malfunction</option><option>Improvement idea</option><option>Other note</option></select></label><label>What happened or what would you improve?<textarea id="feedbackText" required rows="5" placeholder="Describe the problem or idea"></textarea></label><label><input type="checkbox" id="feedbackInclude" checked> Include current app section and time</label><div class="actions"><button type="submit" class="primary">Save Note</button><button id="cancelFeedback" type="button">Cancel</button></div></form></div></div><div id="toast"></div>
 <script>
 (()=>{"use strict";
@@ -168,6 +168,7 @@ function selectGrind(value){const v=String(value??"");const control=$("grind");c
 function last(){return brews.filter(b=>norm(b.bean)===norm($("bean").value)&&norm(b.method)===norm($("method").value)).sort((a,b)=>String(b.created).localeCompare(String(a.created)))[0]||null}
 function isEspresso(){return $("method").value==="Espresso"}
 function isAmericano(){return $("method").value==="Americano"}
+function isFrenchPress(){return /^(french\s*press)$/i.test($("method").value.trim())}
 function isShotBased(){return isEspresso()||isAmericano()}
 let shotDetails=[{yield:"27",time:""}];
 function shotCount(){return Math.max(1,Math.min(6,Number($("shotCount").value)||1))}
@@ -194,8 +195,8 @@ function loadShotDetails(record){
  renderShotRows();
 }
 function renderMethodFields(){
- const shot=isShotBased(),americano=isAmericano();
- for(const id of ["bloomField","bloomWaterField","poursField"])$(id).hidden=shot;
+ const shot=isShotBased(),americano=isAmericano(),press=isFrenchPress();
+ for(const id of ["bloomField","bloomWaterField","poursField"])$(id).hidden=shot||press;
  $("waterField").hidden=isEspresso();
  $("shotYieldField").hidden=americano||!shot;
  $("preinfusionField").hidden=!shot;
@@ -208,26 +209,32 @@ function renderMethodFields(){
  $("drinkTotal").hidden=!americano;
  $("pourPlanner").hidden=shot;
  $("manualPourDetails").hidden=shot;
+ const countSelect=$("pourCount");
+ const one=countSelect.querySelector('option[value="1"]');
+ if(press&&!one){const opt=document.createElement("option");opt.value="1";opt.textContent="1 pour (no bloom)";countSelect.prepend(opt)}
+ if(!press&&one){if(countSelect.value==="1")countSelect.value="3";one.remove()}
+ if(press&&countSelect.value!=="1"&&!activeBrewId&&!reuseMode)countSelect.value="1";
  $("ratio").title=shot?"Total espresso yield divided by total dry dose":"Brewing water divided by dry coffee dose";
  if(americano)updateShotTotals();
 }
-function ratio(){
+function ratio(updateTarget=true){
  const dose=Number($("dose").value),yieldValue=Number($("shotYield").value),water=Number($("water").value);
  const americano=isAmericano(),shot=isShotBased(),totalDose=dose*(americano?shotCount():1),amount=shot?yieldValue:water;
  $("ratio").textContent=totalDose>0&&amount>0?(shot?"Espresso ratio ":"Brew ratio ")+"1:"+(amount/totalDose).toFixed(2):shot?"Espresso ratio — enter shot yield":"Brew ratio —";
  $("drinkTotal").textContent=americano&&$("shotYield").value!==""&&water>=0&&$("water").value!==""?"Total drink: "+Number((yieldValue+water).toFixed(1))+"g (all shots + water)":"Total drink: —";
- if(!shot)$("ratioTarget").value=dose>0&&water>0?String(Number((water/dose).toFixed(2))):"";
+ if(!shot&&updateTarget)$("ratioTarget").value=dose>0&&water>0?String(Number((water/dose).toFixed(2))):"";
 }
 function applyRatioTarget(){
  if(isShotBased())return;
  const dose=Number($("dose").value),target=Number($("ratioTarget").value);
  if(!(dose>0&&target>0&&Number.isFinite(target)))return;
  $("water").value=String(Number((dose*target).toFixed(1)));
- adjustPourTargets();ratio();changes();
+ adjustPourTargets();ratio(false);changes();
 }
-function pourCount(){return Math.max(2,Math.min(7,Number($("pourCount").value)||3))}
+function pourCount(){return Math.max(isFrenchPress()?1:2,Math.min(7,Number($("pourCount").value)||(isFrenchPress()?1:3)))}
 function defaultPourSchedule(method,water,bloomSeconds){
  const w=Number(water)>0?Number(water):450,dose=Number($("dose").value)>0?Number($("dose").value):30;
+ if(isFrenchPress()&&pourCount()===1){const finish=parseTime($("targetTime").value)||240;return "0:00|"+w+"|Pour 1 (Add all water)\n"+fmt(finish)+"|"+w+"|Estimated finish"};
  const bloomG=Math.min(w,Number((dose*3).toFixed(1))),bloomT=Math.max(1,Math.round(Number(bloomSeconds)||45));
  const finish=Math.max(bloomT+30,parseTime($("targetTime").value)|| (method==="Chemex"?270:210));
  const n=pourCount()-1,gap=Math.max(1,(finish-bloomT)/(n+1));
@@ -245,7 +252,7 @@ function setPourCountFromSchedule(){
  const lines=String($("pours").value||"").split("\n").filter(Boolean);
  // Infer the true number of pours, including bloom, from old and new saved schedules.
  const count=validPours($("pours").value)?lines.filter(line=>!isCompletionStage({name:line.split("|")[2]||""})).length:3;
- $("pourCount").value=String(Math.max(2,Math.min(7,count||3)));
+ $("pourCount").value=String(Math.max(isFrenchPress()?1:2,Math.min(7,count||(isFrenchPress()?1:3))));
 }
 function pourDisplayName(name){
  return /^bloom$/i.test(String(name||"").trim())?"Pour 1 (Bloom)":name;
@@ -322,7 +329,7 @@ function validatePourSchedule(raw){
   if(i>0&&grams<previousGrams)return pourProblem(i,name+" has less water than the previous stage.");
   previousTime=parsed;previousGrams=grams;
  }
- if(!/^bloom$/i.test((rows[0].split("|")[2]||"").trim()))return pourProblem(0,"The first stage must be Bloom.");
+ if(!(isFrenchPress()&&rows.length===2&&/pour 1/i.test(rows[0].split("|")[2]||""))&&!/^bloom$/i.test((rows[0].split("|")[2]||"").trim()))return pourProblem(0,"The first stage must be Bloom.");
  if(parseTime(rows[0].split("|")[0])!==0)return pourProblem(0,"Bloom must begin at 0:00.");
  if(!isCompletionStage({name:rows.at(-1).split("|")[2]}))return pourProblem(rows.length-1,"Add an Estimated finish stage at the end.");
  if(Math.abs(Number(rows.at(-1).split("|")[1])-Number($("water").value))>.11)return pourProblem(rows.length-1,"Final water target must equal the recipe water amount.");
@@ -348,7 +355,7 @@ function validateCurrentPourSchedule(){
 }
 function generatePourSchedule(){
  if(isShotBased())return;
- $("bloomWater").value=String(Number((Math.min(Number($("water").value)||450,3*(Number($("dose").value)||30))).toFixed(1)));
+ if(!isFrenchPress())$("bloomWater").value=String(Number((Math.min(Number($("water").value)||450,3*(Number($("dose").value)||30))).toFixed(1)));
  $("pours").value=defaultPourSchedule($("method").value,$("water").value,$("bloom").value);
  updatePourPreview();
  validateCurrentPourSchedule();
@@ -402,6 +409,7 @@ on("shotRows","input",e=>{const i=Number(e.target.dataset.shotIndex),field=e.tar
 function changes(){const d=previous?settingsFields.filter(f=>String($(f).value)!==String(previous[f]??"")).map(f=>f+": "+(previous[f]??"—")+" → "+$(f).value):[];$("change").textContent=previous?(d.length?"Changed since previous brew: "+d.join(" · "):"Recipe matches your previous brew."):"First recipe for this bean and method.";return d}
 function autofill(){
  if(loadingBrew)return;
+ reuseMode=false;
  activeBrewId=null;localStorage.removeItem("cl_active_brew_id");
  previous=last();
  const method=$("method").value;
@@ -417,7 +425,7 @@ function autofill(){
  $("water").value=method==="Americano"?"120":isShotBased()?"":"450";
  renderWaterTypes("");
  $("shotYield").value=isShotBased()?"27":"";
- $("bloom").value=isShotBased()?"":"45";
+ $("bloom").value=isShotBased()?"":isFrenchPress()?"0":"45";
  $("bloomWater").value=isShotBased()?"":String(Number((Number($("dose").value)*3).toFixed(1)));
  $("targetTime").value=isShotBased()?"0:27":method==="Chemex"?"4:30":"3:30";
  $("pours").value=isShotBased()?"":defaultPourSchedule(method,$("water").value,$("bloom").value);
@@ -431,7 +439,7 @@ function autofill(){
  // A fresh automatic V60 brew starts with the standard 45-second bloom.
  // Historical/manual schedules remain untouched when opened from History.
  if(method==="V60"&&previous?.pourMode!=="manual")$("bloom").value="45";
- if(!isShotBased()){setManualPourMode(previous?.pourMode==="manual"||(previous&&!previous.pourMode&&validPours(previous.pours)));if(previous?.pours&&validPours(previous.pours)){setPourCountFromSchedule();}else $("pourCount").value="3";if(!isManualPours())setManualPourMode(false);prepTimerRecipe();updatePourPreview();}
+ if(!isShotBased()){if(isFrenchPress()&&previous?.method!==method)$("pourCount").value="1";setManualPourMode(previous?.pourMode==="manual"||(previous&&!previous.pourMode&&validPours(previous.pours)));if(previous?.pours&&validPours(previous.pours)){setPourCountFromSchedule();}else $("pourCount").value=isFrenchPress()?"1":"3";if(!isManualPours())setManualPourMode(false);prepTimerRecipe();updatePourPreview();}
  resetTimer();
  ["actualTime","notes",...ratingFields].forEach(f=>$(f).value="");
  if(isAmericano())loadShotDetails(previous);
@@ -440,7 +448,7 @@ function autofill(){
  changes();
 }
 function updateActiveStatus(){const b=brews.find(x=>x.id===activeBrewId);$("brewTitle").textContent=b?"Edit Existing Brew":"New Brew";$("activeStatus").textContent=b?"Editing existing brew. Original date: "+(b.created&&Number.isFinite(Date.parse(b.created))?new Date(b.created).toLocaleString():"Imported — date unknown")+". Save Changes keeps this date and updates this record.":"New brew — Save New Brew creates one record."; $("saveBrew").textContent=b?"Save Changes to Existing Brew":"Save New Brew";$("saveAsNewBrew").hidden=!b;}
-function openBrewRecord(b,keepTimer=false){loadingBrew=true;activeBrewId=b.id;localStorage.setItem("cl_active_brew_id",JSON.stringify(b.id));$("bean").value=b.bean||"";renderMethods();$("method").value=b.method||methods[0];$("roaster").value=b.roaster||"";for(const f of [...settingsFields,"actualTime","notes",...ratingFields]){if(f==="grind")selectGrind(b[f]);else $(f).value=b[f]??"";}previous=b;loadingBrew=false;renderWaterTypes(b.waterType||"");if(isAmericano())loadShotDetails(b);if(!isShotBased()){setManualPourMode(b.pourMode==="manual"||(!b.pourMode&&validPours(b.pours)));setPourCountFromSchedule();prepTimerRecipe();updatePourPreview();}if(!keepTimer)resetTimer();renderMethodFields();ratio();updateActiveStatus();show("brew")}
+function openBrewRecord(b,keepTimer=false){reuseMode=false;loadingBrew=true;activeBrewId=b.id;localStorage.setItem("cl_active_brew_id",JSON.stringify(b.id));$("bean").value=b.bean||"";renderMethods();$("method").value=b.method||methods[0];$("roaster").value=b.roaster||"";for(const f of [...settingsFields,"actualTime","notes",...ratingFields]){if(f==="grind")selectGrind(b[f]);else $(f).value=b[f]??"";}previous=b;loadingBrew=false;renderWaterTypes(b.waterType||"");if(isAmericano())loadShotDetails(b);if(!isShotBased()){setManualPourMode(b.pourMode==="manual"||(!b.pourMode&&validPours(b.pours)));setPourCountFromSchedule();prepTimerRecipe();updatePourPreview();}if(!keepTimer)resetTimer();renderMethodFields();ratio();updateActiveStatus();show("brew")}
 function render(){renderMethods();renderWaterTypes();renderMethodFields();const options=[...new Set([...beans.map(b=>b.name),...brews.map(b=>b.bean)].filter(Boolean))].sort();$("beanOptions").innerHTML=options.map(x=>'<option value="'+enc(x)+'">').join("");$("beanList").innerHTML=beans.map(b=>'<div class="item"><h3>'+enc(b.name)+'</h3><p>'+enc([b.roaster,b.roast,b.origin].filter(Boolean).join(" · "))+'</p><p class="muted">'+enc(b.tasting)+'</p><div class="actions"><button data-bean-action="use" data-id="'+enc(b.id)+'">Use</button><button data-bean-action="edit" data-id="'+enc(b.id)+'">Edit</button><button data-bean-action="delete" data-id="'+enc(b.id)+'">Delete</button></div></div>').join("")||"<p>No saved beans yet.</p>";renderHistory();renderFeedback();renderErrors()}
 let historyLimit=100;
 const historyFilterIds=["search","searchNotes","filterMethod","filterBean","filterRoaster","filterRatio","filterTemp","historySort"];
@@ -462,7 +470,28 @@ function renderHistory(){
 function updateHistoryMore(){$("historyMore").hidden=!$("historyList").textContent.includes("Showing additional matches below.")}
 function renderFeedback(){$("feedbackList").innerHTML='<p class="muted">'+feedback.length+' saved notes</p>'+feedback.map(n=>'<div class="item"><strong>'+enc(n.type)+'</strong> <small>'+enc(new Date(n.at).toLocaleString())+'</small><p>'+enc(n.text)+'</p><small>'+enc(n.context||"")+'</small><div class="actions"><button data-fdelete="'+enc(n.id)+'">Delete</button></div></div>').join("")}
 function renderErrors(){$("errorList").innerHTML='<p class="muted">'+errors.length+' recorded errors</p>'+errors.slice(0,10).map(e=>'<div class="item"><small>'+enc(e.at)+' · '+enc(e.from)+'</small><p>'+enc(e.message)+'</p></div>').join("")}
-for(const id of ["bean","method"])on(id,"change",()=>{if(id==="method"&&$("method").value==="__add__"){const name=prompt("Name your new brewing method:");if(name&&name.trim()){addCustomMethod(name.trim());$("method").value=name.trim()}else $("method").value=methods[0];}autofill()});settingsFields.forEach(id=>on(id,"input",()=>{if(id==="water"||id==="dose")ratio();else if(id!=="ratioTarget")ratio();changes()}));on("water","change",adjustPourTargets);on("dose","change",adjustPourTargets);on("bloom","change",()=>{if(!isShotBased()&&!isManualPours())generatePourSchedule()});on("targetTime","change",()=>{if(isShotBased())return;if(!isManualPours())generatePourSchedule();else{const rows=$("pours").value.split("\n").filter(Boolean).map(line=>line.split("|"));if(rows.length&&isCompletionStage({name:rows.at(-1)[2]})){const finish=parseTime($("targetTime").value);if(finish!==null){rows.at(-1)[0]=fmt(finish);$("pours").value=rows.map(parts=>parts.join("|")).join("\n");updatePourPreview();validateCurrentPourSchedule()}}}});on("pourCount","change",()=>{setManualPourMode(false);generatePourSchedule();changes()});on("manualPourMode","change",()=>{setManualPourMode($("manualPourMode").checked);if(!isManualPours())generatePourSchedule();else updatePourPreview();validateCurrentPourSchedule();changes()});on("pours","input",()=>{updatePourPreview();validateCurrentPourSchedule();changes()});
+let reuseMode=false,methodBeforeAdd=$("method").value;
+on("bean","change",()=>{
+ if(reuseMode){const bean=beans.find(b=>norm(b.name)===norm($("bean").value));if(bean)$("roaster").value=bean.roaster||"";changes();return;}
+ autofill();
+});
+on("method","change",()=>{
+ if($("method").value==="__add__"){
+  const name=prompt("Name your new brewing method:");
+  if(name&&name.trim()){addCustomMethod(name.trim());$("method").value=name.trim();methodBeforeAdd=name.trim();reuseMode=false;renderMethodFields();if(isFrenchPress()){$("pourCount").value="1";$("bloom").value="0";if(!isManualPours())generatePourSchedule()}else if(!isShotBased()&&!isManualPours())generatePourSchedule();ratio();changes();toast("Method added; existing fields preserved");}
+  else{$("method").value=methodBeforeAdd;renderMethodFields();}
+  return;
+ }
+ methodBeforeAdd=$("method").value;reuseMode=false;autofill();
+});
+settingsFields.forEach(id=>on(id,"input",()=>{
+ if(id==="dose"&&!isShotBased()){applyRatioTarget();}
+ else if(id==="water")ratio();
+ else if(id!=="ratioTarget")ratio();
+ changes();
+}));
+on("water","change",adjustPourTargets);
+on("dose","change",adjustPourTargets);on("bloom","change",()=>{if(!isShotBased()&&!isManualPours())generatePourSchedule()});on("targetTime","change",()=>{if(isShotBased())return;if(!isManualPours())generatePourSchedule();else{const rows=$("pours").value.split("\n").filter(Boolean).map(line=>line.split("|"));if(rows.length&&isCompletionStage({name:rows.at(-1)[2]})){const finish=parseTime($("targetTime").value);if(finish!==null){rows.at(-1)[0]=fmt(finish);$("pours").value=rows.map(parts=>parts.join("|")).join("\n");updatePourPreview();validateCurrentPourSchedule()}}}});on("pourCount","change",()=>{setManualPourMode(false);generatePourSchedule();changes()});on("manualPourMode","change",()=>{setManualPourMode($("manualPourMode").checked);if(!isManualPours())generatePourSchedule();else updatePourPreview();validateCurrentPourSchedule();changes()});on("pours","input",()=>{updatePourPreview();validateCurrentPourSchedule();changes()});
 on("newBrew","click",()=>{if($("bean").value.trim()&&!confirm("Start a new brew? This clears the current form. Save any changes you want to keep first."))return;activeBrewId=null;localStorage.removeItem("cl_active_brew_id");$("brewForm").reset();$("bean").value="";$("brewName").value="";previous=null;autofill();updateActiveStatus();renderMethodFields();ratio();toast("New brew started")});
 function saveBrewRecord(mode){
  const existing=brews.find(x=>x.id===activeBrewId);
@@ -477,7 +506,7 @@ function saveBrewRecord(mode){
  const nextBrews=updateExisting?brews.map(x=>x.id===b.id?b:x):[b,...brews];
  // Persist the entire snapshot before changing the active record or UI.
  try{save("brews",nextBrews)}catch(ex){record(ex,"save-brew");toast("Brew could not be saved. Your entries are still here; check storage and retry.");return}
- brews=nextBrews;activeBrewId=b.id;previous=b;
+ brews=nextBrews;activeBrewId=b.id;previous=b;reuseMode=false;
  try{localStorage.setItem("cl_active_brew_id",JSON.stringify(b.id));persistTimer()}catch(ex){record(ex,"save-brew-state")}
  renderHistory();updateActiveStatus();
  toast(updateExisting?"Changes saved — original date preserved":"Brew saved to History — all values kept");
@@ -490,7 +519,7 @@ on("beansForm","submit",e=>{e.preventDefault();const id=$("beanId").value||uid()
 on("clearBean","click",()=>{$("beansForm").reset();$("beanId").value=""});
 on("beanList","click",e=>{const b=e.target.closest("button");if(!b)return;const x=beans.find(y=>y.id===b.dataset.id);if(!x)return;if(b.dataset.beanAction==="use"){$("bean").value=x.name;show("brew");autofill()}else if(b.dataset.beanAction==="edit"){$("beanId").value=x.id;$("beanName").value=x.name;for(const f of ["Roaster","Roast","Origin","Process","Tasting","Notes"])$("bean"+f).value=x[f.toLowerCase()]||"";window.scrollTo(0,0)}else if(confirm("Delete catalog entry? Your brew history will remain.")){beans=beans.filter(y=>y.id!==x.id);save("beans",beans);render()}});
 on("search","input",()=>{historyLimit=100;renderHistory();storeHistoryFilters()});on("historyMore","click",()=>{historyLimit+=100;renderHistory()});for(const id of ["searchNotes","filterMethod","filterBean","filterRoaster","filterRatio","filterTemp","historySort"])on(id,"change",()=>{historyLimit=100;renderHistory();storeHistoryFilters()});on("clearFilters","click",()=>{$("search").value="";$("searchNotes").checked=false;for(const id of ["filterMethod","filterBean","filterRoaster","filterRatio","filterTemp"])$(id).value="";$("historySort").value="newest";historyLimit=100;renderHistory();storeHistoryFilters()});
-on("historyList","click",e=>{const btn=e.target.closest("button");if(!btn)return;const b=brews.find(x=>x.id===btn.dataset.id);if(!b)return;if(btn.dataset.brew==="delete"){if(confirm("Delete this brew?")){brews=brews.filter(x=>x.id!==b.id);save("brews",brews);render()}}else if(btn.dataset.brew==="repeat"){openBrewRecord(b);activeBrewId=null;localStorage.removeItem("cl_active_brew_id");for(const f of ["actualTime","notes",...ratingFields])$(f).value="";updateActiveStatus();toast("Recipe copied; saving creates a new brew.")}else{openBrewRecord(b)}});
+on("historyList","click",e=>{const btn=e.target.closest("button");if(!btn)return;const b=brews.find(x=>x.id===btn.dataset.id);if(!b)return;if(btn.dataset.brew==="delete"){if(confirm("Delete this brew?")){brews=brews.filter(x=>x.id!==b.id);save("brews",brews);render()}}else if(btn.dataset.brew==="repeat"){openBrewRecord(b);activeBrewId=null;localStorage.removeItem("cl_active_brew_id");for(const f of ["actualTime","notes",...ratingFields])$(f).value="";reuseMode=true;updateActiveStatus();toast("Recipe copied. You may choose different beans without resetting the measurements.")}else{openBrewRecord(b)}});
 function exportJSON(name,object){const u=URL.createObjectURL(new Blob([JSON.stringify(object,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function backupNotice(){const last=read("cl_backup_at",null);$("backupReminder").textContent=last?"Last backup downloaded: "+new Date(last).toLocaleString()+". Keep a copy off your phone.":"No backup recorded on this device. Download a backup now."}on("backup","click",()=>{exportJSON("coffee-lab-full-backup-"+new Date().toISOString().slice(0,10)+".json",{type:"coffee-lab-backup",version:2,exported:new Date().toISOString(),beans,brews,feedback,errors,theme,methods,waterTypes,alerts});localStorage.setItem("cl_backup_at",JSON.stringify(new Date().toISOString()));backupNotice();toast("Backup downloaded; keep a copy off-device")});
 on("restore","change",async e=>{const f=e.target.files[0];if(!f)return;const data=JSON.parse(await f.text());if(!Array.isArray(data.brews)||!Array.isArray(data.beans)){throw Error("Invalid backup file structure")}if(!confirm("Merge "+data.brews.length+" brews and "+data.beans.length+" beans from this file? Existing records stay saved."))return;for(const key of ["beans","brews","feedback","errors"]){const values=Array.isArray(data[key])?data[key]:[];const old=({beans,brews,feedback,errors})[key];const m=new Map(old.map(x=>[x.id,x]));for(const x of values){if(x&&typeof x==="object")m.set(x.id||uid(),x)}const merged=[...m.values()];if(key==="beans")beans=merged;if(key==="brews")brews=merged;if(key==="feedback")feedback=merged;if(key==="errors")errors=merged;save(key,merged)}if(Array.isArray(data.methods)){methods=[...new Set([...methods,...data.methods])];save("methods",methods)}if(Array.isArray(data.waterTypes)){waterTypes=[...new Set([...waterTypes,...data.waterTypes.filter(x=>typeof x==="string"&&x.trim())])];save("waterTypes",waterTypes)}if(data.alerts&&typeof data.alerts==="object"){alerts={...alerts,...data.alerts};save("alerts",alerts);renderAlerts()}render();toast("Backup restored");e.target.value=""});
