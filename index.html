@@ -309,7 +309,7 @@ on("pourEditor","change",e=>{
  }
  $("pours").value=rows.map(v=>v.join("|")).join("\n");
  if(isCompletionStage({name:rows[index][2]}))$("targetTime").value=rows[index][0];
- updatePourPreview(false);validateCurrentPourSchedule();changes();
+ updatePourPreview(false);syncManualBloomFields();validateCurrentPourSchedule();changes();
 });
 let invalidPourRow=-1;
 function pourProblem(index,message){invalidPourRow=index;return message}
